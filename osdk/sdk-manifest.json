@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Svn",
+  "ontologySha256": "f421ecbe9eea265565f2f132bfa8d4ccb6b68393ae45749d7dc58b0f1bb9c12e",
+  "ontologyMetadataSha256": "f29f931156c6952f750d58ef2833898edd69b590a3ef81dc7c0c4390d52404ba",
+  "sdkTreeSha256": "f5cc98f98b82ae90c91691d62ea5c84d502ca39dbae681cd34839f83db7c6a0c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4f68fa5de87ed31012935f4afbe58121765ab9fd253282675268726ba4932ab0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2c7528f5a52f3434b3733b31dbb48062ada6016256335d93f88d0f3e563a8ff1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c86c28a6435e7b658edd7a9c42dedee1bb15cc33096e3553b6999ca8bd19cca8"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditZapis.ts",
+      "sha256": "51c9e332705c9e7784767caa01fe78b64f29a15f426b3e97063f1dcbd98d8bc8"
+    },
+    {
+      "path": "sdk/ontology/actions/fileFdiObvestilo.ts",
+      "sha256": "1b949ea474943ace24177ad41fe5e82846f2c491c9d8c056126b449825a467d2"
+    },
+    {
+      "path": "sdk/ontology/actions/openRevizijaPostopek.ts",
+      "sha256": "1399a7a2650f38a5c534287878d99b72a0ddc0aebdfe4cc700f533455fe41f9b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishJavnaNarocba.ts",
+      "sha256": "9eebe7220800d14773f00cd7c9a73a71f4e6828e9e6ebea2a2b79aa5abeeb096"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPonudnikEjn.ts",
+      "sha256": "dbed4167d058e9e787c7b15193e16e3f5fa262b59e577d86a1d565c9cb77abef"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e38b30dc17bbda2178261172707d3ca54f53bfef14b24dda618e24ec039abf99"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "62ced72f284224930e6fd574392eef2600e5aaa0d79217b7866b5c098e29cac9"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditZapis.ts",
+      "sha256": "7a87c547a4e10dd53b0a2356de75f6c7833d5e9a266f12d2d146126668494429"
+    },
+    {
+      "path": "sdk/ontology/objects/FdiObvestilo.ts",
+      "sha256": "9a9f665e7eeb4b3fe5c0a8a35425d44a0b40779c5586100fca2c15bc3b3611b6"
+    },
+    {
+      "path": "sdk/ontology/objects/JavnaNarocba.ts",
+      "sha256": "2eb724a8f857f7bb228b775f499e3265dc0fe8ff91bf054d585d59e8e5505125"
+    },
+    {
+      "path": "sdk/ontology/objects/Ponudnik.ts",
+      "sha256": "989e7ed77a194560ed59d925608da8d13d9ce4dd3963172ab49254012b5cdd49"
+    },
+    {
+      "path": "sdk/ontology/objects/RevizijaPostopek.ts",
+      "sha256": "31f31b9f04d1749844c8f0a48e85ab67e4bf81078224ed7d1328e2c6ae91ce59"
+    },
+    {
+      "path": "sdk/ontology/objects/ZakonObligation.ts",
+      "sha256": "a40a09ca85e8592037533005cd8c1f341f1130ba8c0016266138db689e6b117e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
