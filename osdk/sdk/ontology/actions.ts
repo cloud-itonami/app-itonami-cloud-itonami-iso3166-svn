@@ -1,5 +1,3 @@
-export { appendAuditZapis } from './actions/appendAuditZapis.js';
-export { fileFdiObvestilo } from './actions/fileFdiObvestilo.js';
-export { openRevizijaPostopek } from './actions/openRevizijaPostopek.js';
-export { publishJavnaNarocba } from './actions/publishJavnaNarocba.js';
-export { registerPonudnikEjn } from './actions/registerPonudnikEjn.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
