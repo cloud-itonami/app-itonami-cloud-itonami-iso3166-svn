@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,285 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objPonudnik = defineObject({
-  apiName: "Ponudnik",
-  displayName: "Bidder (Ponudnik)",
-  pluralDisplayName: "Bidder (Ponudnik)s",
-  description: "An already-incorporated operator registered on e-JN (Elektronsko javno naročanje) as a bidder (ponudnik) for public procurement tenders in Slovenia.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIso3166SvnSchemeEntry = defineObject({
+  apiName: "Iso3166SvnSchemeEntry",
+  displayName: "ISO3166-SVN Scheme Entry",
+  pluralDisplayName: "ISO3166-SVN Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-SVN).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    ponudnikName: str(),
-    davcnaStevilka: str(),
-    registracijaDatum: ts(),
-    aktivnaUzavetitev: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objJavnaNarocba = defineObject({
-  apiName: "JavnaNarocba",
-  displayName: "Public Procurement Procedure (Javna naročba)",
-  pluralDisplayName: "Public Procurement Procedure (Javna naročba)s",
-  description: "A public procurement procedure initiated under the Zakon o javnem naročanju (Public Procurement Act) and conducted through the e-JN electronic tender portal.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166SvnConceptNode = defineObject({
+  apiName: "Iso3166SvnConceptNode",
+  displayName: "ISO3166-SVN Concept Node",
+  pluralDisplayName: "ISO3166-SVN Concept Nodes",
+  description: "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    postopekNaziv: str(),
-    objavaDatum: ts(),
-    predvidenaVrednost: dbl(),
-    postopekTip: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZakonObligation = defineObject({
-  apiName: "ZakonObligation",
-  displayName: "Statutory Obligation (Zakonska obveznost)",
-  pluralDisplayName: "Statutory Obligation (Zakonska obveznost)s",
-  description: "A legal obligation derived from Slovenian statutes such as ZSInv (Zakon o spodbujanju investicij) or ZJN (Zakon o javnem naročanju), tracked as a compliance requirement.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166SvnCrosswalkEdge = defineObject({
+  apiName: "Iso3166SvnCrosswalkEdge",
+  displayName: "ISO3166-SVN Crosswalk Edge",
+  pluralDisplayName: "ISO3166-SVN Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISO3166-SVN concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    zakonSkupina: str(),
-    clenStevilka: str(),
-    obveznostOpis: str(),
-    veljaOd: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFdiObvestilo = defineObject({
-  apiName: "FdiObvestilo",
-  displayName: "FDI Notification (Fdi obvestilo)",
-  pluralDisplayName: "FDI Notification (Fdi obvestilo)s",
-  description: "A foreign direct investment notification filed under ZSInv amended provisions implementing EU Regulation 2019/452, flagged when a mandatory filing is missing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166SvnReceipt = defineObject({
+  apiName: "Iso3166SvnReceipt",
+  displayName: "ISO3166-SVN Yataverse Receipt",
+  pluralDisplayName: "ISO3166-SVN Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISO3166-SVN.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    investitorDrzava: str(),
-    investicijaZnesek: dbl(),
-    obvestiloOddano: bool(),
-    oddanoDatum: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRevizijaPostopek = defineObject({
-  apiName: "RevizijaPostopek",
-  displayName: "Procurement Review Procedure (Revizijski postopek)",
-  pluralDisplayName: "Procurement Review Procedure (Revizijski postopek)s",
-  description: "A review procedure before the Državna revizijska komisija (DKOM) challenging the legality of a procurement award.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    revizijaVlagatelj: str(),
-    revizijaOddana: ts(),
-    revizijaSklep: str(),
-    revizijaOdprta: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditZapis = defineObject({
-  apiName: "AuditZapis",
-  displayName: "Audit Ledger Entry (Auditni zapis)",
-  pluralDisplayName: "Audit Ledger Entry (Auditni zapis)s",
-  description: "An immutable audit-ledger entry recording a compliance-relevant event in the market-entry lifecycle, required by the blueprint's audit-ledger technology mandate.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    dogodekTip: str(),
-    zapisCas: ts(),
-    zapisUdelezenec: str(),
-    zapisVerifikacija: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkPonudnikParticipatesInNarocba = defineLink({
-  apiName: "ponudnikParticipatesInNarocba",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objPonudnik,
+    object: objIso3166SvnSchemeEntry,
     metadata: {
-      apiName: "narocbe",
-      displayName: "narocbe",
-      pluralDisplayName: "narocbe",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objJavnaNarocba,
+    object: objIso3166SvnConceptNode,
     metadata: {
-      apiName: "ponudnik",
-      displayName: "ponudnik",
-      pluralDisplayName: "ponudnik",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkNarocbaZahtevaZakon = defineLink({
-  apiName: "narocbaZahtevaZakon",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objJavnaNarocba,
+    object: objIso3166SvnConceptNode,
     metadata: {
-      apiName: "obveznosti",
-      displayName: "obveznosti",
-      pluralDisplayName: "obveznosti",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZakonObligation,
+    object: objIso3166SvnCrosswalkEdge,
     metadata: {
-      apiName: "narocba",
-      displayName: "narocba",
-      pluralDisplayName: "narocba",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkPonudnikPodjaObvestilo = defineLink({
-  apiName: "ponudnikPodjaObvestilo",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objPonudnik,
+    object: objIso3166SvnSchemeEntry,
     metadata: {
-      apiName: "obvestila",
-      displayName: "obvestila",
-      pluralDisplayName: "obvestila",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFdiObvestilo,
+    object: objIso3166SvnReceipt,
     metadata: {
-      apiName: "ponudnik",
-      displayName: "ponudnik",
-      pluralDisplayName: "ponudnik",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkNarocbaPovzbljeRevizijo = defineLink({
-  apiName: "narocbaPovzbljeRevizijo",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iso3166SvnToRepositoryAnchor",
   one: {
-    object: objJavnaNarocba,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "revizije",
-      displayName: "revizije",
-      pluralDisplayName: "revizije",
+      apiName: "iso3166SvnGovernedRecords",
+      displayName: "iso3166SvnGovernedRecords",
+      pluralDisplayName: "iso3166SvnGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRevizijaPostopek,
+    object: objIso3166SvnSchemeEntry,
     metadata: {
-      apiName: "narocba",
-      displayName: "narocba",
-      pluralDisplayName: "narocba",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkRevizijaZabeleziZapis = defineLink({
-  apiName: "revizijaZabeleziZapis",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iso3166SvnToCanonicalParent",
   one: {
-    object: objRevizijaPostopek,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "zapisi",
-      displayName: "zapisi",
-      pluralDisplayName: "zapisi",
+      apiName: "iso3166SvnSchemeItems",
+      displayName: "iso3166SvnSchemeItems",
+      pluralDisplayName: "iso3166SvnSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditZapis,
+    object: objIso3166SvnSchemeEntry,
     metadata: {
-      apiName: "revizija",
-      displayName: "revizija",
-      pluralDisplayName: "revizija",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterPonudnikEjn = defineCreateObjectAction({
-  objectType: objPonudnik,
-  apiName: "register-ponudnik-ejn",
-  displayName: "Register Bidder on e-JN",
-  description: "Registers a new already-incorporated operator as a bidder (ponudnik) on the e-JN electronic tender portal, validating the davčna številka and activating the registration.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIso3166SvnSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISO3166-SVN scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    ponudnikName: reqStr(),
-    davcnaStevilka: reqStr(),
-    registracijaDatum: reqTs(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -316,17 +363,17 @@ export const actionRegisterPonudnikEjn = defineCreateObjectAction({
   },
 });
 
-export const actionPublishJavnaNarocba = defineCreateObjectAction({
-  objectType: objJavnaNarocba,
-  apiName: "publish-javna-narocba",
-  displayName: "Publish Procurement Notice",
-  description: "Publishes a new public procurement procedure on e-JN, linking it to the applicable Zakon o javnem naročanju obligations and setting the objavaDatum.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIso3166SvnConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISO3166-SVN concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    postopekNaziv: reqStr(),
-    objavaDatum: reqTs(),
-    predvidenaVrednost: reqDbl(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -335,55 +382,17 @@ export const actionPublishJavnaNarocba = defineCreateObjectAction({
   },
 });
 
-export const actionFileFdiObvestilo = defineCreateObjectAction({
-  objectType: objFdiObvestilo,
-  apiName: "file-fdi-obvestilo",
-  displayName: "File FDI Notification",
-  description: "Files a foreign direct investment notification under ZSInv amended provisions implementing EU Regulation 2019/452, or flags a missing filing as fdi-notification-missing.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIso3166SvnCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISO3166-SVN.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    investitorDrzava: reqStr(),
-    investicijaZnesek: reqDbl(),
-    obvestiloOddano: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionOpenRevizijaPostopek = defineCreateObjectAction({
-  objectType: objRevizijaPostopek,
-  apiName: "open-revizija-postopek",
-  displayName: "Open Review Procedure",
-  description: "Initiates a procurement review procedure before the Državna revizijska komisija (DKOM) challenging a procurement award, recording the revizijaOddana timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    revizijaVlagatelj: reqStr(),
-    revizijaOddana: reqTs(),
-    revizijaSklep: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditZapis = defineCreateObjectAction({
-  objectType: objAuditZapis,
-  apiName: "append-audit-zapis",
-  displayName: "Append Audit Ledger Entry",
-  description: "Appends an immutable entry to the audit ledger recording a compliance-relevant event, satisfying the blueprint's audit-ledger technology requirement.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    dogodekTip: reqStr(),
-    zapisCas: reqTs(),
-    zapisUdelezenec: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

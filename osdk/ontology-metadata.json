@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "append-audit-zapis": {
-      "apiName": "append-audit-zapis",
-      "description": "Appends an immutable entry to the audit ledger recording a compliance-relevant event, satisfying the blueprint's audit-ledger technology requirement.",
-      "displayName": "Append Audit Ledger Entry",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISO3166-SVN scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "AuditZapis",
+          "objectTypeApiName": "Iso3166SvnSchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,30 +47,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dogodekTip": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DogodekTip",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,6 +118,51 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -126,49 +180,40 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "zapisCas": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ZapisCas",
-          "required": true,
-          "typeClasses": []
-        },
-        "zapisUdelezenec": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ZapisUdelezenec",
-          "required": true,
-          "typeClasses": []
-        },
-        "zapisVerifikacija": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ZapisVerifikacija",
-          "required": false,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.append-audit-zapis",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "file-fdi-obvestilo": {
-      "apiName": "file-fdi-obvestilo",
-      "description": "Files a foreign direct investment notification under ZSInv amended provisions implementing EU Regulation 2019/452, or flags a missing filing as fdi-notification-missing.",
-      "displayName": "File FDI Notification",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISO3166-SVN.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "FdiObvestilo",
+          "objectTypeApiName": "Iso3166SvnCrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -178,21 +223,21 @@
           "required": true,
           "typeClasses": []
         },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -258,40 +303,49 @@
             }
           }
         },
-        "investicijaZnesek": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "InvesticijaZnesek",
-          "required": true,
-          "typeClasses": []
-        },
-        "investitorDrzava": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvestitorDrzava",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "obvestiloOddano": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ObvestiloOddano",
-          "required": true,
-          "typeClasses": []
-        },
-        "oddanoDatum": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OddanoDatum",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -313,20 +367,56 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.file-fdi-obvestilo",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "open-revizija-postopek": {
-      "apiName": "open-revizija-postopek",
-      "description": "Initiates a procurement review procedure before the Državna revizijska komisija (DKOM) challenging a procurement award, recording the revizijaOddana timestamp.",
-      "displayName": "Open Review Procedure",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISO3166-SVN concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "RevizijaPostopek",
+          "objectTypeApiName": "Iso3166SvnConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -342,15 +432,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -416,40 +497,49 @@
             }
           }
         },
-        "revizijaOddana": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "RevizijaOddana",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "revizijaOdprta": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RevizijaOdprta",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "revizijaSklep": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RevizijaSklep",
-          "required": true,
+          "displayName": "ParentConceptCode",
+          "required": false,
           "typeClasses": []
         },
-        "revizijaVlagatelj": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RevizijaVlagatelj",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -471,439 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.open-revizija-postopek",
-      "status": "ACTIVE"
-    },
-    "publish-javna-narocba": {
-      "apiName": "publish-javna-narocba",
-      "description": "Publishes a new public procurement procedure on e-JN, linking it to the applicable Zakon o javnem naročanju obligations and setting the objavaDatum.",
-      "displayName": "Publish Procurement Notice",
-      "operations": [
-        {
-          "objectTypeApiName": "JavnaNarocba",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "objavaDatum": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ObjavaDatum",
-          "required": true,
-          "typeClasses": []
-        },
-        "postopekNaziv": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostopekNaziv",
-          "required": true,
-          "typeClasses": []
-        },
-        "postopekTip": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostopekTip",
-          "required": false,
-          "typeClasses": []
-        },
-        "predvidenaVrednost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PredvidenaVrednost",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-javna-narocba",
-      "status": "ACTIVE"
-    },
-    "register-ponudnik-ejn": {
-      "apiName": "register-ponudnik-ejn",
-      "description": "Registers a new already-incorporated operator as a bidder (ponudnik) on the e-JN electronic tender portal, validating the davčna številka and activating the registration.",
-      "displayName": "Register Bidder on e-JN",
-      "operations": [
-        {
-          "objectTypeApiName": "Ponudnik",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "aktivnaUzavetitev": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AktivnaUzavetitev",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "davcnaStevilka": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DavcnaStevilka",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "ponudnikName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PonudnikName",
-          "required": true,
-          "typeClasses": []
-        },
-        "registracijaDatum": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegistracijaDatum",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-ponudnik-ejn",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "AuditZapis": {
+    "Iso3166SvnConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,47 +678,91 @@
       },
       "linkTypes": [
         {
-          "apiName": "revizija",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "revizija",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RevizijaPostopek.revizija-zabelezi-zapis.AuditZapis",
-          "objectTypeApiName": "RevizijaPostopek",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Iso3166SvnSchemeEntry.scheme-to-concept-nodes.Iso3166SvnConceptNode",
+          "objectTypeApiName": "Iso3166SvnSchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Iso3166SvnConceptNode.concept-to-crosswalk-edges.Iso3166SvnCrosswalkEdge",
+          "objectTypeApiName": "Iso3166SvnCrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "AuditZapis",
+        "apiName": "Iso3166SvnConceptNode",
         "datasources": [],
-        "description": "An immutable audit-ledger entry recording a compliance-relevant event in the market-entry lifecycle, required by the blueprint's audit-ledger technology mandate.",
-        "displayName": "Audit Ledger Entry (Auditni zapis)",
+        "description": "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+        "displayName": "ISO3166-SVN Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "createdAt": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.AuditZapis.createdAt",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Iso3166SvnConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dogodekTip": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DogodekTip",
-            "rid": "ri.AuditZapis.dogodekTip",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Iso3166SvnConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Iso3166SvnConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Iso3166SvnConceptNode.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Iso3166SvnConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -964,19 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.AuditZapis.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.AuditZapis.entityId",
+            "rid": "ri.Iso3166SvnConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -988,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.AuditZapis.executionMode",
+            "rid": "ri.Iso3166SvnConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1000,7 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.AuditZapis.governanceStatus",
+            "rid": "ri.Iso3166SvnConceptNode.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hierarchyDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Iso3166SvnConceptNode.hierarchyDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Iso3166SvnConceptNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Iso3166SvnConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Iso3166SvnConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Iso3166SvnConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1012,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.AuditZapis.updatedAt",
+            "rid": "ri.Iso3166SvnConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1024,43 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.AuditZapis.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zapisCas": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ZapisCas",
-            "rid": "ri.AuditZapis.zapisCas",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zapisUdelezenec": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ZapisUdelezenec",
-            "rid": "ri.AuditZapis.zapisUdelezenec",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zapisVerifikacija": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ZapisVerifikacija",
-            "rid": "ri.AuditZapis.zapisVerifikacija",
+            "rid": "ri.Iso3166SvnConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1068,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.AuditZapis",
+        "rid": "ri.Iso3166SvnConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "FdiObvestilo": {
+    "Iso3166SvnCrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,35 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "ponudnik",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "ponudnik",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Ponudnik.ponudnik-podja-obvestilo.FdiObvestilo",
-          "objectTypeApiName": "Ponudnik",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Iso3166SvnConceptNode.concept-to-crosswalk-edges.Iso3166SvnCrosswalkEdge",
+          "objectTypeApiName": "Iso3166SvnConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "FdiObvestilo",
+        "apiName": "Iso3166SvnCrosswalkEdge",
         "datasources": [],
-        "description": "A foreign direct investment notification filed under ZSInv amended provisions implementing EU Regulation 2019/452, flagged when a mandatory filing is missing.",
-        "displayName": "FDI Notification (Fdi obvestilo)",
+        "description": "Deterministic typed crosswalk link connecting ISO3166-SVN concepts to external registries.",
+        "displayName": "ISO3166-SVN Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.FdiObvestilo.createdAt",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1126,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.FdiObvestilo.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.FdiObvestilo.entityId",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1150,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.FdiObvestilo.executionMode",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1162,55 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.FdiObvestilo.governanceStatus",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "investicijaZnesek": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "InvesticijaZnesek",
-            "rid": "ri.FdiObvestilo.investicijaZnesek",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "investitorDrzava": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvestitorDrzava",
-            "rid": "ri.FdiObvestilo.investitorDrzava",
+            "displayName": "MappingRelation",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "obvestiloOddano": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ObvestiloOddano",
-            "rid": "ri.FdiObvestilo.obvestiloOddano",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "oddanoDatum": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OddanoDatum",
-            "rid": "ri.FdiObvestilo.oddanoDatum",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1222,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.FdiObvestilo.updatedAt",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1234,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.FdiObvestilo.validationDigest",
+            "rid": "ri.Iso3166SvnCrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1242,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.FdiObvestilo",
+        "rid": "ri.Iso3166SvnCrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "JavnaNarocba": {
+    "Iso3166SvnReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1260,51 +1118,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "ponudnik",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "ponudnik",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Ponudnik.ponudnik-participates-in-narocba.JavnaNarocba",
-          "objectTypeApiName": "Ponudnik",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "obveznosti",
-          "cardinality": "MANY",
-          "displayName": "obveznosti",
-          "linkTypeRid": "ri.JavnaNarocba.narocba-zahteva-zakon.ZakonObligation",
-          "objectTypeApiName": "ZakonObligation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "revizije",
-          "cardinality": "MANY",
-          "displayName": "revizije",
-          "linkTypeRid": "ri.JavnaNarocba.narocba-povzblje-revizijo.RevizijaPostopek",
-          "objectTypeApiName": "RevizijaPostopek",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Iso3166SvnSchemeEntry.scheme-to-receipts.Iso3166SvnReceipt",
+          "objectTypeApiName": "Iso3166SvnSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "JavnaNarocba",
+        "apiName": "Iso3166SvnReceipt",
         "datasources": [],
-        "description": "A public procurement procedure initiated under the Zakon o javnem naročanju (Public Procurement Act) and conducted through the e-JN electronic tender portal.",
-        "displayName": "Public Procurement Procedure (Javna naročba)",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISO3166-SVN.",
+        "displayName": "ISO3166-SVN Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "receiptId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Iso3166SvnReceipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.JavnaNarocba.createdAt",
+            "rid": "ri.Iso3166SvnReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1316,19 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.JavnaNarocba.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.JavnaNarocba.entityId",
+            "rid": "ri.Iso3166SvnReceipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1340,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.JavnaNarocba.executionMode",
+            "rid": "ri.Iso3166SvnReceipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1352,55 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.JavnaNarocba.governanceStatus",
+            "rid": "ri.Iso3166SvnReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "objavaDatum": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ObjavaDatum",
-            "rid": "ri.JavnaNarocba.objavaDatum",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "postopekNaziv": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostopekNaziv",
-            "rid": "ri.JavnaNarocba.postopekNaziv",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Iso3166SvnReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postopekTip": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostopekTip",
-            "rid": "ri.JavnaNarocba.postopekTip",
+            "displayName": "ReceiptId",
+            "rid": "ri.Iso3166SvnReceipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "predvidenaVrednost": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PredvidenaVrednost",
-            "rid": "ri.JavnaNarocba.predvidenaVrednost",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Iso3166SvnReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Iso3166SvnReceipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Iso3166SvnReceipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Iso3166SvnReceipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1412,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.JavnaNarocba.updatedAt",
+            "rid": "ri.Iso3166SvnReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1424,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.JavnaNarocba.validationDigest",
+            "rid": "ri.Iso3166SvnReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Iso3166SvnReceipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1432,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.JavnaNarocba",
+        "rid": "ri.Iso3166SvnReceipt",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "Ponudnik": {
+    "Iso3166SvnSchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1450,42 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "narocbe",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "narocbe",
-          "linkTypeRid": "ri.Ponudnik.ponudnik-participates-in-narocba.JavnaNarocba",
-          "objectTypeApiName": "JavnaNarocba",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Iso3166SvnSchemeEntry.scheme-to-concept-nodes.Iso3166SvnConceptNode",
+          "objectTypeApiName": "Iso3166SvnConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "obvestila",
+          "apiName": "persistenceReceipts",
           "cardinality": "MANY",
-          "displayName": "obvestila",
-          "linkTypeRid": "ri.Ponudnik.ponudnik-podja-obvestilo.FdiObvestilo",
-          "objectTypeApiName": "FdiObvestilo",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Iso3166SvnSchemeEntry.scheme-to-receipts.Iso3166SvnReceipt",
+          "objectTypeApiName": "Iso3166SvnReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iso3166-svn-to-repository-anchor.Iso3166SvnSchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.iso3166-svn-to-canonical-parent.Iso3166SvnSchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "Ponudnik",
+        "apiName": "Iso3166SvnSchemeEntry",
         "datasources": [],
-        "description": "An already-incorporated operator registered on e-JN (Elektronsko javno naročanje) as a bidder (ponudnik) for public procurement tenders in Slovenia.",
-        "displayName": "Bidder (Ponudnik)",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-SVN).",
+        "displayName": "ISO3166-SVN Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "aktivnaUzavetitev": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AktivnaUzavetitev",
-            "rid": "ri.Ponudnik.aktivnaUzavetitev",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Iso3166SvnSchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Iso3166SvnSchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Iso3166SvnSchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -1497,19 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.Ponudnik.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "davcnaStevilka": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DavcnaStevilka",
-            "rid": "ri.Ponudnik.davcnaStevilka",
+            "rid": "ri.Iso3166SvnSchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1521,19 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.Ponudnik.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.Ponudnik.entityId",
+            "rid": "ri.Iso3166SvnSchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1545,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.Ponudnik.executionMode",
+            "rid": "ri.Iso3166SvnSchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1557,31 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.Ponudnik.governanceStatus",
+            "rid": "ri.Iso3166SvnSchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ponudnikName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PonudnikName",
-            "rid": "ri.Ponudnik.ponudnikName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Iso3166SvnSchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registracijaDatum": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegistracijaDatum",
-            "rid": "ri.Ponudnik.registracijaDatum",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Iso3166SvnSchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.Iso3166SvnSchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Iso3166SvnSchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Iso3166SvnSchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1593,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.Ponudnik.updatedAt",
+            "rid": "ri.Iso3166SvnSchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1605,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.Ponudnik.validationDigest",
+            "rid": "ri.Iso3166SvnSchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1613,181 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.Ponudnik",
+        "rid": "ri.Iso3166SvnSchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "RevizijaPostopek": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "narocba",
-          "cardinality": "ONE",
-          "displayName": "narocba",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JavnaNarocba.narocba-povzblje-revizijo.RevizijaPostopek",
-          "objectTypeApiName": "JavnaNarocba",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "zapisi",
+          "apiName": "iso3166SvnGovernedRecords",
           "cardinality": "MANY",
-          "displayName": "zapisi",
-          "linkTypeRid": "ri.RevizijaPostopek.revizija-zabelezi-zapis.AuditZapis",
-          "objectTypeApiName": "AuditZapis",
+          "displayName": "iso3166SvnGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iso3166-svn-to-repository-anchor.Iso3166SvnSchemeEntry",
+          "objectTypeApiName": "Iso3166SvnSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "RevizijaPostopek",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A review procedure before the Državna revizijska komisija (DKOM) challenging the legality of a procurement award.",
-        "displayName": "Procurement Review Procedure (Revizijski postopek)",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "repoId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.RevizijaPostopek.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.RevizijaPostopek.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.RevizijaPostopek.entityId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.RevizijaPostopek.executionMode",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.RevizijaPostopek.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revizijaOddana": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RevizijaOddana",
-            "rid": "ri.RevizijaPostopek.revizijaOddana",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revizijaOdprta": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "RevizijaOdprta",
-            "rid": "ri.RevizijaPostopek.revizijaOdprta",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revizijaSklep": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RevizijaSklep",
-            "rid": "ri.RevizijaPostopek.revizijaSklep",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revizijaVlagatelj": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RevizijaVlagatelj",
-            "rid": "ri.RevizijaPostopek.revizijaVlagatelj",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.RevizijaPostopek.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.RevizijaPostopek.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -1795,173 +1614,56 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.RevizijaPostopek",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ZakonObligation": {
+    "oac.BunruiTaikeiScheme": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "narocba",
-          "cardinality": "ONE",
-          "displayName": "narocba",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JavnaNarocba.narocba-zahteva-zakon.ZakonObligation",
-          "objectTypeApiName": "JavnaNarocba",
+          "apiName": "iso3166SvnSchemeItems",
+          "cardinality": "MANY",
+          "displayName": "iso3166SvnSchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.iso3166-svn-to-canonical-parent.Iso3166SvnSchemeEntry",
+          "objectTypeApiName": "Iso3166SvnSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ZakonObligation",
+        "apiName": "oac.BunruiTaikeiScheme",
         "datasources": [],
-        "description": "A legal obligation derived from Slovenian statutes such as ZSInv (Zakon o spodbujanju investicij) or ZJN (Zakon o javnem naročanju), tracked as a compliance requirement.",
-        "displayName": "Statutory Obligation (Zakonska obveznost)",
+        "displayName": "Bunrui Taikei Scheme",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "schemeId",
         "properties": {
-          "clenStevilka": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClenStevilka",
-            "rid": "ri.ZakonObligation.clenStevilka",
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ZakonObligation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ZakonObligation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "schemeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.ZakonObligation.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ZakonObligation.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ZakonObligation.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "obveznostOpis": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ObveznostOpis",
-            "rid": "ri.ZakonObligation.obveznostOpis",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ZakonObligation.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ZakonObligation.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "veljaOd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VeljaOd",
-            "rid": "ri.ZakonObligation.veljaOd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zakonSkupina": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ZakonSkupina",
-            "rid": "ri.ZakonObligation.zakonSkupina",
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
             "status": {
               "type": "active"
             },
@@ -1969,59 +1671,55 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ZakonObligation",
+        "rid": "ri.oac.BunruiTaikeiScheme",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIso3166Svn",
-    "description": "Ontology for an independent public-sector market-entry and procurement-compliance service governing already-incorporated operators entering public contracts in the Republic of Slovenia (ISO 3166: SVN)",
-    "displayName": "Slovenia Public-Sector Market-Entry & Procurement Compliance",
+    "description": "ISO3166-SVN: cloud-itonami-iso3166-svn",
+    "displayName": "ISO3166-SVN Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
